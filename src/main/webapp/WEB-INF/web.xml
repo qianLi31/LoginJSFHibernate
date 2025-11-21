@@ -5,7 +5,7 @@
                              https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
 	version="6.0">
 
-	<display-name>Login JSF</display-name>
+	<display-name>LoginJSFHibernate</display-name>
 
 	<!-- Faces Servlet -->
 	<servlet>
