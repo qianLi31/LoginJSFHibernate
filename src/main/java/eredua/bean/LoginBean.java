@@ -13,6 +13,7 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.AjaxBehaviorEvent;
 import jakarta.inject.Named;
+import nagusia.GertaerakDataAccess;
 
 @Named("Login")  // Debe coincidir exactamente con #{Login.izena}
 @SessionScoped
@@ -82,15 +83,28 @@ public class LoginBean implements Serializable {
 	}
 
 	public String egiaztatu() {
-		if (izena.length()!=pasahitza.length()){
-			FacesContext.getCurrentInstance().addMessage(null,
-					new FacesMessage("Errorea: izenaren eta pasahitzaren luzera desberdinak dira."));
-			return null;
+		//		if (izena.length()!=pasahitza.length()){
+		//			FacesContext.getCurrentInstance().addMessage(null,
+		//					new FacesMessage("Errorea: izenaren eta pasahitzaren luzera desberdinak dira."));
+		//			return null;
+		//		}
+		//		if (izena.equals("pirata"))
+		//			return "error";
+		//		else
+		//			return "ok";
+
+		System.out.println(" 	EGIAZTATU METODOA - Datuak:");
+		System.out.println("   - Izena: " + izena);
+		System.out.println("   - Pasahitza: " + pasahitza);
+		System.out.println("   - Mota: " + (mota != null ? mota.getErabMota() : "null"));
+
+		GertaerakDataAccess dataAccess=new GertaerakDataAccess();
+		if (dataAccess.login(izena, pasahitza, mota.getErabMota())) { 
+			return "ok";  
 		}
-		if (izena.equals("pirata"))
+		else { 
 			return "error";
-		else
-			return "ok";
+		} 
 	}
 
 	public void onDateSelect(SelectEvent event) {
